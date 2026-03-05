@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canonika Widget Demo</title>
+  <style>
+    body { font-family: -apple-system, sans-serif; max-width: 600px; margin: 80px auto; padding: 0 20px; }
+    h1 { font-size: 24px; margin-bottom: 8px; }
+    p { color: #666; margin-bottom: 32px; }
+    .demo-section { margin-bottom: 40px; }
+    label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Canonika Widget</h1>
+  <p>Autocomplete de dados canonicos do Brasil. Uma tag, pronto.</p>
+
+  <div class="demo-section">
+    <label>Buscar Empresa (CNPJ ou nome)</label>
+    <div id="cnpj-widget"></div>
+  </div>
+
+  <div class="demo-section">
+    <label>Buscar Endereco (CEP ou logradouro)</label>
+    <div id="cep-widget"></div>
+  </div>
+
+  <div class="demo-section">
+    <label>Buscar Produto (NCM)</label>
+    <div id="ncm-widget"></div>
+  </div>
+
+  <!-- Modo 1: Auto-init via data attributes -->
+  <script
+    src="../dist/widget.min.js"
+    data-key="cnk_seu_token"
+    data-target="#cnpj-widget"
+    data-domain="companies"
+  ></script>
+
+  <!-- Modo 2: Init manual -->
+  <script type="module">
+    import Widget from '../dist/widget.js'
+
+    new Widget({
+      apiKey: 'cnk_seu_token',
+      target: '#cep-widget',
+      domain: 'addresses',
+      theme: 'light',
+      onSelect: (item) => console.log('Endereco selecionado:', item),
+    })
+
+    new Widget({
+      apiKey: 'cnk_seu_token',
+      target: '#ncm-widget',
+      domain: 'products',
+      onSelect: (item) => console.log('Produto selecionado:', item),
+    })
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "@canonika/widget",
+  "version": "0.1.0",
+  "description": "Widget drop-in para autocomplete de CNPJ, CEP e NCM - Uma tag, pronto.",
+  "type": "module",
+  "main": "./dist/widget.js",
+  "types": "./dist/widget.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/widget.js",
+      "require": "./dist/widget.cjs"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["canonika", "cnpj", "cep", "widget", "autocomplete", "drop-in", "no-framework"],
+  "author": "Canonika <dev@canonika.com.br>",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/canonika/widget.git" },
+  "homepage": "https://developer.canonika.com.br",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  }
+}
